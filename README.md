@@ -25,7 +25,7 @@ P2P-sim/
 
 ## Quick Start
 ```text
-**Bash**
+Bash
 # verify dependency resolution
 cargo check
 
@@ -46,5 +46,5 @@ cargo clippy --all-targets
 
 ## References
 - Bitcoin White Paper (`bitcoin.org/bitcoin.pdf`)
-- Anders Brownworth - Blockchain Demo (`andersbrownworth.com/blockchain)
+- Anders Brownworth - Blockchain Demo (`andersbrownworth.com/blockchain`)
 
