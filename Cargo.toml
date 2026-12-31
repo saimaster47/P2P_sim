@@ -1,0 +1,56 @@
+# Package Metadata
+# Cargo uses this table to identify the crate, select compiler/language rules,
+# and manages documentation/publishing fields
+
+[package]
+# must match the crate name initialized in `cargo init --name P2P_sim` (or be 
+# updated consistently across the workspace/imports)
+name = "P2P_sim"
+
+# Semantic version for this simulator; bump minor/patch as ledger milestones land
+version = "0.1.0"
+
+# Rust edition controls language syntax, lints, and standard library prelude
+# behavior. keep this aligned with installed `rustc` toolchain
+edition = "2024"
+
+# Optional: Summary will be shown in docs and local metadata.
+description = "P2P Simulator core ledger engine (Block, SHA-256, chaining)"
+
+# Keep explicit to share or dual-licence repo; omit or
+# replace with proprietary/NDA header if this stays private.
+license = "None"
+
+# Runtime dependencies
+# each entry pulls from crates.io (unless overridden with `path =` or `git = `)
+[dependencies]
+# RustCrypto SHA-2 implementation providing `Digest` and `Sha256` for block 
+# header/payload hashin. Note: `sha2` 0.11.x requires Rust 1.88+ (MSRV); if 
+# on an older toolchain, pin `sha2 = "0.10"` installed
+sha2 = "0.11"
+
+# Converts raw `[u8; 32]` SHA-256 digests into lowercase hex strings via
+# `hex::encode(...)` to watch `Block.hash` and `prev_hash`
+hex = "0.4"
+
+# Core serialization framework (`serde` 1.0.x) Enables the `derive` feautre
+# unlocks `#[derive(Serialize)]` so `Block` can export snapshots,
+# RPC/P2P messages, or test fixtures without hand-written encoders.
+serde = { version = "1", features = ["derive"]}
+
+# Development-Only dependencies (not compiled into release binaries)
+[dev-dependencies]
+# will add test helpers here later (e.g., `serde_json` for fixture assertions
+# or `proptest` for property-based chain tampering tests)
+
+# Build profiles (Optional Tuning)
+[profile.dev]
+# keep debug symbols and fast incremental compiles during Day 1 iteration
+opt-level = 0
+debug = true
+
+[profile.release]
+# full optimizations for later Proof-of-Work mining benchmarks
+opt-level = 3
+lto = "thin"
+

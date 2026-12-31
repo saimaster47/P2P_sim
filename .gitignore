@@ -1,0 +1,26 @@
+# Rust/ Cargo Build Artifacts
+# Compiled Binaries, intermediate object files, and cached crates
+/target
+
+# Secrets, Keys, & local Environments
+# Environement files (RPC URLS, API Keys, test seed material)
+.env
+.env.*
+# local keystores or signing material (for testing wallets in future)
+*.pem
+*.key
+
+# Logs, Databases & Scratch Files
+.log
+.sqlite
+*.sqlite3
+*.db
+
+# Editor & OS Metadata
+# OS thumbnails and folder attributes
+.DS_Store
+Thumbs.db
+# IDE/editor workspaces (Keeps shared team settings if intentionally tracked).
+.idea/
+*.swp
+*.swo
