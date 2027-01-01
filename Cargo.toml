@@ -39,9 +39,13 @@ hex = "0.4"
 serde = { version = "1", features = ["derive"]}
 
 # Development-Only dependencies (not compiled into release binaries)
-[dev-dependencies]
 # will add test helpers here later (e.g., `serde_json` for fixture assertions
 # or `proptest` for property-based chain tampering tests)
+[dev-dependencies]
+# used strictly in `#[cfg(test)]` unit tests to verify `#[derive(Serialize)]`
+# produces valid, deterministic JSON snapshots for `Block` and `Blockchain`
+serde_json = "1"
+
 
 # Build profiles (Optional Tuning)
 [profile.dev]
